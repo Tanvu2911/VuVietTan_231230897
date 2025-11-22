@@ -1,0 +1,14 @@
+﻿@model IEnumerable<LoaiHang>
+
+<a asp-controller="Home" asp-action="Index"
+   style="color:red; font-weight:bold; font-size:18px; padding:0 20px;">
+    Vũ Việt Tân
+</a>
+
+@foreach (var loai in Model)
+{
+    <a asp-controller="SanPham" asp-action="Index"
+       asp-route-maloai="@loai.MaLoai">
+        @loai.TenLoai
+    </a>
+}

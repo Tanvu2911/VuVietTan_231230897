@@ -1,0 +1,32 @@
+﻿@model List<VuVietTan_231230897.Models.HangHoa>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="container mt-5">
+    <!-- TIÊU ĐỀ HỌ TÊN SINH VIÊN - BẮT BUỘC ĐÚNG TÊN + MÀU ĐỎ -->
+    <h2 class="text-center text-danger fw-bold mb-5" style="font-size: 28px; letter-spacing: 2px;">
+        VŨ VIỆT TÂN
+    </h2>
+
+    <div class="text-end mb-4">
+        <a href="#" class="text-danger fw-bold text-decoration-none">See all Products >></a>
+    </div>
+
+    <div class="row">
+        @foreach (var sp in Model)
+        {
+            <div class="col-md-3 mb-5">
+                <div class="text-center border p-3 bg-white shadow-sm">
+                    <img src="~/images/@sp.Anh" alt="@sp.TenHang"
+                         class="img-fluid" style="height:180px; object-fit:contain;" />
+                    <h5 class="mt-3 mb-2">@sp.TenHang</h5>
+                    <p class="text-danger fw-bold fs-4 mb-3">
+                        @(sp.Gia?.ToString("N0") ?? "0")
+                    </p>
+                    <button class="btn btn-danger px-4">Add to Cart</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
